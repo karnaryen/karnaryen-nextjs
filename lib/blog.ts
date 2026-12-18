@@ -53,12 +53,15 @@ function toIsoDate(value: unknown): string {
  * A slug with a dot is refused, and that fails the build. `proxy.ts` takes a
  * path with a dot for a file and leaves it alone, so such a post would 404 at
  * its real URL and be served at `/en/blog/...` and `/nl/blog/...` instead.
+ * Hidden folders (`.obsidian` and the like) are tooling, not posts: skipped.
  */
 export async function getPostSlugs(): Promise<string[]> {
   let slugs: string[];
   try {
     const entries = await fs.readdir(CONTENT_DIR, { withFileTypes: true });
-    slugs = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+    slugs = entries
+      .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
+      .map((entry) => entry.name);
   } catch {
     // No content directory yet — an empty blog is a valid state.
     return [];

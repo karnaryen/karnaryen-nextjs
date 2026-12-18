@@ -11,7 +11,8 @@ export interface LocaleProps {
  * Narrows the `[locale]` segment to a language the site has, and 404s on
  * anything else. `proxy.ts` only ever rewrites to a valid one, so the 404 is
  * for requests that bypass it: a path with a dot, such as a missing file
- * (`/nope.png`), whose first segment then arrives here as the locale.
+ * (`/nope.png`), whose first segment then arrives here as the locale. Such a
+ * 404 is rendered once per URL and cached until the next deploy.
  */
 export function requireLocale(locale: string): Locale {
   if (!isLocale(locale)) notFound();
