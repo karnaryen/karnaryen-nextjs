@@ -13,12 +13,16 @@ frontend best practices, and a clean design system are priorities.
 - Dark + light mode (via `next-themes`)
 - Brand: mint primary on stone neutrals, soft/rounded aesthetic
 - pnpm
+- Pages: `/` (about), `/projects`, `/blog`, `/experience`, `/education`,
+  `/contacts`; project sub-pages under `/projects/`
+- i18n: English + Dutch with next-intl, strings in `messages/en.json` and
+  `messages/nl.json`. The language comes from the `NEXT_LOCALE` cookie and
+  never appears in a public URL. English is the default and the only indexed
+  language. See "Routing and languages".
 
 ## Not yet decided — discuss before assuming
 
-- **Pages.** Will likely have more than one; structure TBD.
 - **Sections** of the main page — TBD.
-- **i18n.** Site needs Dutch + English; library and approach TBD.
 - **Three.js / R3F.** Maybe; TBD.
 - Anything else not in "Decided so far".
 
@@ -29,9 +33,53 @@ frontend best practices, and a clean design system are priorities.
 - Old site is read-only reference at `../natkdev/natkdev.com` — read it
   for content, but re-author components idiomatically here.
 
+## Routing and languages
+
+Every page lives under `app/[locale]/` and is prerendered once per language.
+Public URLs have no prefix: `proxy.ts` rewrites `/blog` to `/en/blog` or
+`/nl/blog` from the cookie. No cookie, or an invalid one, means
+`defaultLocale`. `Accept-Language` is ignored on purpose, so a crawler always
+gets the indexed language.
+
+Adding a page:
+
+- The file goes under `app/[locale]/`.
+- Call `requireLocale` (`i18n/params.ts`) on the segment, then
+  `setRequestLocale`, before any next-intl call.
+- In `generateMetadata`, pass the locale explicitly:
+  `getTranslations({ locale, namespace })` and
+  `pageMetadata({ locale, path, ... })` from `lib/metadata.ts`.
+- Add it to `STATIC_ROUTES` in `app/sitemap.ts`, unless it is `noindex`.
+- Put its strings in both message files.
+- Nothing may read `cookies()`, `headers()` or `searchParams` at render time,
+  or the page turns dynamic. Check the `next build` route table: every page is
+  `●`, only `[...rest]` is `ƒ`.
+
+Constraints:
+
+- No dot in a page path or a blog slug: the `proxy.ts` matcher skips such
+  URLs, so the public URL 404s while `/en/...` and `/nl/...` serve the page.
+  The build fails on a blog folder with a dot; nothing checks page paths.
+- `/en/...` and `/nl/...` must stay 404, so they never duplicate the real
+  URLs. The proxy prefixes them a second time (`/en/nl/blog`).
+- Give a dynamic segment `generateStaticParams`, or it is rendered per
+  request (`ƒ`). A param it does not return is rendered on demand, so the page
+  must call `notFound()` for it. No `dynamicParams = false` under
+  `app/[locale]/`: on Netlify unknown params then get a bare 404 without the
+  site layout, and their RSC requests a 500.
+- Do not render from `usePathname()`: it is `/en/blog` at prerender and
+  `/blog` in the browser. The header uses layout segments instead.
+- Links are plain `next/link` with unprefixed paths (`/blog`). No next-intl
+  routing or middleware: a URL built from the locale is a 404.
+- The language switcher sets the cookie in the browser and does a full
+  reload, as a soft refresh would remount the whole document anyway.
+- Hosted on Netlify. `proxy.ts` uses no Node-only API: if a host needs the
+  edge runtime, it can become `middleware.ts` with the function renamed to
+  `middleware`.
+
 ## Component layout
 
-`components/` is grouped by feature, mirroring the routes in `app/`:
+`components/` is grouped by feature, mirroring the routes in `app/[locale]/`:
 
 - `components/ui/` — shadcn/ui primitives (owned by the CLI, don't hand-edit).
 - `components/shared/` — used by more than one feature, or by the app shell

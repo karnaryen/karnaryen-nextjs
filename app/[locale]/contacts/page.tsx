@@ -1,22 +1,28 @@
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
 
 import { ContactCard } from '@/components/contacts/contact-card';
 import { RevealGrid } from '@/components/shared/reveal-grid';
 import { contacts } from '@/data/contacts';
+import { type LocaleProps, requireLocale } from '@/i18n/params';
 import { pageMetadata } from '@/lib/metadata';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('ContactsPage');
+export async function generateMetadata({ params }: LocaleProps): Promise<Metadata> {
+  const locale = requireLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: 'ContactsPage' });
   return pageMetadata({
+    locale,
     path: '/contacts',
     title: t('title'),
     description: t('metaDescription'),
   });
 }
 
-export default function ContactsPage() {
+export default function ContactsPage({ params }: LocaleProps) {
+  setRequestLocale(requireLocale(use(params).locale));
+
   const t = useTranslations('ContactsPage');
 
   return (

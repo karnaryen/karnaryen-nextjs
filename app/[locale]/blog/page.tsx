@@ -1,19 +1,24 @@
 import type { Metadata } from 'next';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { PostCard } from '@/components/blog/post-card';
 import { RevealGrid } from '@/components/shared/reveal-grid';
+import { type LocaleProps, requireLocale } from '@/i18n/params';
 import { getPosts } from '@/lib/blog';
 import { pageMetadata } from '@/lib/metadata';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('BlogPage');
-  return pageMetadata({ path: '/blog', title: t('title'), description: t('intro') });
+export async function generateMetadata({ params }: LocaleProps): Promise<Metadata> {
+  const locale = requireLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: 'BlogPage' });
+  return pageMetadata({ locale, path: '/blog', title: t('title'), description: t('intro') });
 }
 
-export default async function BlogPage() {
+export default async function BlogPage({ params }: LocaleProps) {
+  const locale = requireLocale((await params).locale);
+  setRequestLocale(locale);
+
   const t = await getTranslations('BlogPage');
-  const posts = await getPosts(await getLocale());
+  const posts = await getPosts(locale);
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16">

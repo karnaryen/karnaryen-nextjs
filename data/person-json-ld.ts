@@ -27,7 +27,7 @@ const SPOKEN_LANGUAGES = ['English', 'Dutch'];
 
 /**
  * Structured data for the homepage, rendered as `application/ld+json` in
- * app/page.tsx. Two nodes in one graph: the person, so search engines tie the
+ * app/[locale]/page.tsx. Two nodes in one graph: the person, so search engines tie the
  * role and the city together, and the website itself, so the domain resolves
  * to a named entity rather than a bare host.
  *

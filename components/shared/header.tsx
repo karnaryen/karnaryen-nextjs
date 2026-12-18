@@ -3,9 +3,9 @@
 import { Menu, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useRouter, useSelectedLayoutSegments } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { LocaleSwitcher } from '@/components/shared/locale-switcher';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
@@ -23,8 +23,25 @@ const navItems = [
 
 export function Header() {
   const t = useTranslations('Header');
-  const pathname = usePathname();
+  // Rebuilt from the route segments below `app/[locale]/` instead of read with
+  // `usePathname`: a prerendered page is generated for its internal path
+  // (`/en/blog`) while the browser is on the public one (`/blog`), so the
+  // pathname differs between server and client and the active link with it.
+  const pathname = `/${useSelectedLayoutSegments().join('/')}`;
   const [menuOpen, setMenuOpen] = useState(false);
+  const router = useRouter();
+
+  // Next prefetches a link once it is on screen, and below `lg` the menu's
+  // links do not exist until the menu is opened — so a tap right after opening
+  // it would still wait for the page. Asking for the routes up front has them
+  // ready by then. On wide screens the nav is visible and Next has already
+  // done this; the second request for the same route is not sent.
+  //
+  // In reverse, as the router fetches what was asked for last first: this way
+  // the routes are ready in menu order, Projects and Blog ahead of Contacts.
+  useEffect(() => {
+    for (const item of [...navItems].reverse()) router.prefetch(item.href);
+  }, [router]);
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
