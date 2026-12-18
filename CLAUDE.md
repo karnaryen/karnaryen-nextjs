@@ -59,6 +59,7 @@ Constraints:
 
 - No dot in a page path or a blog slug: the `proxy.ts` matcher skips such
   URLs, so the public URL 404s while `/en/...` and `/nl/...` serve the page.
+  The build fails on a blog folder with a dot; nothing checks page paths.
 - `/en/...` and `/nl/...` must stay 404, so they never duplicate the real
   URLs. The proxy prefixes them a second time (`/en/nl/blog`).
 - `dynamicParams = false` on the locale layout applies to every segment below

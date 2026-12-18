@@ -10,8 +10,9 @@ import type { Locale } from '@/i18n/config';
 
 /**
  * Posts live in `content/blog/<slug>/<locale>.mdx`. To add one: create the
- * folder, then write `en.mdx` and `nl.mdx` with `title`, `description`,
- * `date` (YYYY-MM-DD) and `tags` frontmatter, followed by the MDX body.
+ * folder (no dot in its name), then write `en.mdx` and `nl.mdx` with `title`,
+ * `description`, `date` (YYYY-MM-DD) and `tags` frontmatter, followed by the
+ * MDX body.
  *
  * A language without a file is simply not published in that language: the
  * post drops out of the listing and its URL 404s. Nothing ever falls back to
@@ -46,15 +47,29 @@ function toIsoDate(value: unknown): string {
   return typeof value === 'string' ? value : '';
 }
 
-/** Every post slug, unordered — one directory per post. */
+/**
+ * Every post slug, unordered — one directory per post.
+ *
+ * A slug with a dot is refused, and that fails the build. `proxy.ts` takes a
+ * path with a dot for a file and leaves it alone, so such a post would 404 at
+ * its real URL and be served at `/en/blog/...` and `/nl/blog/...` instead.
+ */
 export async function getPostSlugs(): Promise<string[]> {
+  let slugs: string[];
   try {
     const entries = await fs.readdir(CONTENT_DIR, { withFileTypes: true });
-    return entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+    slugs = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
   } catch {
     // No content directory yet — an empty blog is a valid state.
     return [];
   }
+
+  const dotted = slugs.find((slug) => slug.includes('.'));
+  if (dotted) {
+    throw new Error(`Blog post folder "${dotted}" has a dot in its name. Rename it without one.`);
+  }
+
+  return slugs;
 }
 
 /**
