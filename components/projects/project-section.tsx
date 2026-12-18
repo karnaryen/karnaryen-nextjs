@@ -1,7 +1,7 @@
 import { ArrowRight, ExternalLink, Lock } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 
 import { TechStack } from '@/components/shared/tech-stack';
 import { buttonVariants } from '@/components/ui/button';
@@ -18,7 +18,20 @@ interface ProjectSectionProps {
 
 export function ProjectSection({ project, imageLeft, eager = false }: ProjectSectionProps) {
   const t = useTranslations('ProjectsPage');
+  const format = useFormatter();
   const { id } = project;
+
+  // `YYYY-MM` shows as "June 2026" in the active locale, a bare `YYYY` as the year.
+  const [releaseYear, releaseMonth] = project.released?.split('-').map(Number) ?? [];
+  const releaseDate =
+    releaseYear === undefined
+      ? undefined
+      : releaseMonth === undefined
+        ? String(releaseYear)
+        : format.dateTime(new Date(Date.UTC(releaseYear, releaseMonth - 1)), {
+            month: 'long',
+            year: 'numeric',
+          });
 
   return (
     <section className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
@@ -137,6 +150,17 @@ export function ProjectSection({ project, imageLeft, eager = false }: ProjectSec
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+          {releaseDate && (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <span className="font-medium text-foreground">{t('releasedLabel')}</span>
+              <time
+                dateTime={project.released}
+                className="rounded-4xl bg-muted px-3 py-1 text-sm font-medium text-muted-foreground"
+              >
+                {releaseDate}
+              </time>
             </div>
           )}
         </div>
