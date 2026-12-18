@@ -4,8 +4,10 @@ import { OG_IMAGE, SITE_NAME } from '@/lib/site';
 
 /**
  * The card every route is shared and previewed with. It is deliberately
- * language-neutral and static — a per-page image would have to read the locale
- * cookie, which would make it uncacheable for a payoff no crawler measures.
+ * language-neutral and static: one file, generated at build time, outside
+ * `[locale]` and skipped by `proxy.ts`. A translated card would have to be
+ * picked by the locale cookie, which the crawlers that fetch it never send —
+ * they would only ever see the default language anyway.
  */
 export const alt = OG_IMAGE.alt;
 export const size = { width: OG_IMAGE.width, height: OG_IMAGE.height };

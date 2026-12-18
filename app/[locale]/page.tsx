@@ -1,19 +1,23 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
 
 import { HeroActions } from '@/components/home/hero-actions';
 import { LatestPosts } from '@/components/home/latest-posts';
 import { RevealGrid } from '@/components/shared/reveal-grid';
 import { TechStack } from '@/components/shared/tech-stack';
 import { createHomeJsonLd } from '@/data/person-json-ld';
+import { type LocaleProps, requireLocale } from '@/i18n/params';
 import { pageMetadata } from '@/lib/metadata';
 import mePhoto from '@/public/me.webp';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('AboutPage');
+export async function generateMetadata({ params }: LocaleProps): Promise<Metadata> {
+  const locale = requireLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: 'AboutPage' });
   return pageMetadata({
+    locale,
     path: '/',
     // Already ends in the name, so the `— Natalia Karaseva` template would repeat it.
     absoluteTitle: true,
@@ -22,7 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function Home() {
+export default function Home({ params }: LocaleProps) {
+  setRequestLocale(requireLocale(use(params).locale));
+
   const t = useTranslations('AboutPage');
   const jsonLd = createHomeJsonLd({ description: t('metaDescription') });
 

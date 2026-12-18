@@ -11,7 +11,7 @@ import ticTacToe from '@/public/projects/self-study/tic-tac-toe.webp';
  * append an entry here, add its caption + description to messages/en.json
  * and messages/nl.json under ProjectsPage.earlyExperiments.<id>, and drop a
  * square thumbnail in public/projects/self-study/. Internal hrefs need a
- * page under app/projects/.
+ * page under app/[locale]/projects/.
  */
 export const earlyExperiments = [
   {

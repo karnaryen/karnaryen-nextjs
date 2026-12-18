@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { getLocale } from 'next-intl/server';
 
 import type { Locale } from '@/i18n/config';
 import { OG_IMAGE, SITE_NAME } from '@/lib/site';
@@ -8,6 +7,12 @@ import { OG_IMAGE, SITE_NAME } from '@/lib/site';
 export const OG_LOCALES: Record<Locale, string> = { en: 'en_US', nl: 'nl_NL' };
 
 interface PageMetadataOptions {
+  /**
+   * The `[locale]` segment of the page asking. Passed in rather than read
+   * from next-intl, which can only learn it from a request header inside
+   * `generateMetadata` — and that would rule out prerendering the page.
+   */
+  locale: Locale;
   /** Route path, used for both the canonical link and the Open Graph URL. */
   path: string;
   title: string;
@@ -30,14 +35,14 @@ interface PageMetadataOptions {
  * Twitter card fields are filled in from Open Graph by Next, so the only
  * Twitter setting lives in the root layout.
  */
-export async function pageMetadata({
+export function pageMetadata({
+  locale,
   path,
   title,
   description,
   absoluteTitle = false,
   article,
-}: PageMetadataOptions): Promise<Metadata> {
-  const locale = await getLocale();
+}: PageMetadataOptions): Metadata {
   const heading = absoluteTitle ? { absolute: title } : title;
 
   const openGraph = {

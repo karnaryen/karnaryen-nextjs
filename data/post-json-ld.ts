@@ -4,7 +4,7 @@ import { absoluteUrl, SITE_NAME, SITE_URL } from '@/lib/site';
 
 /**
  * `BlogPosting` for a single post, rendered as `application/ld+json` in
- * app/blog/[slug]/page.tsx. The author points at the `Person` node the
+ * app/[locale]/blog/[slug]/page.tsx. The author points at the `Person` node the
  * homepage declares, so the posts and the profile read as one entity.
  */
 export function createPostJsonLd(post: Post, locale: Locale) {

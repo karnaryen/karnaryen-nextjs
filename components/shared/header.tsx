@@ -3,7 +3,7 @@
 import { Menu, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useSelectedLayoutSegments } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
@@ -23,7 +23,11 @@ const navItems = [
 
 export function Header() {
   const t = useTranslations('Header');
-  const pathname = usePathname();
+  // Rebuilt from the route segments below `app/[locale]/` instead of read with
+  // `usePathname`: a prerendered page is generated for its internal path
+  // (`/en/blog`) while the browser is on the public one (`/blog`), so the
+  // pathname differs between server and client and the active link with it.
+  const pathname = `/${useSelectedLayoutSegments().join('/')}`;
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));

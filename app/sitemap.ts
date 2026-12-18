@@ -6,7 +6,7 @@ import { absoluteUrl } from '@/lib/site';
 
 /**
  * Every route that is not generated from content. Add a page here when you
- * add it under `app/`; `priority` is the relative weight within this site,
+ * add it under `app/[locale]/`; `priority` is the relative weight within this site,
  * which is all crawlers read it as.
  */
 const STATIC_ROUTES = [

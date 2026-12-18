@@ -3,20 +3,24 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
 
 import { CaseStudyList } from '@/components/projects/design-system/case-study-list';
 import { CaseStudySection } from '@/components/projects/design-system/case-study-section';
 import { TechStack } from '@/components/shared/tech-stack';
 import { buttonVariants } from '@/components/ui/button';
 import { projects } from '@/data/projects';
+import { type LocaleProps, requireLocale } from '@/i18n/params';
 import { pageMetadata } from '@/lib/metadata';
 import { cn } from '@/lib/utils';
 import designSystem from '@/public/projects/design-system.webp';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('DesignSystemPage');
+export async function generateMetadata({ params }: LocaleProps): Promise<Metadata> {
+  const locale = requireLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: 'DesignSystemPage' });
   return pageMetadata({
+    locale,
     path: '/projects/design-system',
     title: t('title'),
     description: t('metaDescription'),
@@ -41,7 +45,9 @@ const learnedItems = ['structure', 'investment', 'discipline', 'review'] as cons
 
 const techIds = projects.find((entry) => entry.id === 'designSystem')?.tech ?? [];
 
-export default function DesignSystemPage() {
+export default function DesignSystemPage({ params }: LocaleProps) {
+  setRequestLocale(requireLocale(use(params).locale));
+
   const t = useTranslations('DesignSystemPage');
   const tProjects = useTranslations('ProjectsPage');
 

@@ -2,9 +2,12 @@ import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
 
 import { MemojiGame } from '@/components/projects/memoji/memoji-game';
 import { buttonVariants } from '@/components/ui/button';
+import { type LocaleProps, requireLocale } from '@/i18n/params';
 import { cn } from '@/lib/utils';
 
 /**
@@ -16,7 +19,9 @@ export const metadata: Metadata = {
   alternates: { canonical: null },
 };
 
-export default function MemojiPage() {
+export default function MemojiPage({ params }: LocaleProps) {
+  setRequestLocale(requireLocale(use(params).locale));
+
   const t = useTranslations('ProjectsPage');
   const tCommon = useTranslations('Common');
 

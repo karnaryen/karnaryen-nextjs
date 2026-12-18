@@ -1,19 +1,22 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
-import { Fragment, type ReactNode } from 'react';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Fragment, type ReactNode, use } from 'react';
 
 import {
   ExperienceTimeline,
   type ExperienceTimelineEntry,
 } from '@/components/experience/experience-timeline';
 import { experienceItems } from '@/data/experience';
+import { type LocaleProps, requireLocale } from '@/i18n/params';
 import { pageMetadata } from '@/lib/metadata';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('ExperiencePage');
+export async function generateMetadata({ params }: LocaleProps): Promise<Metadata> {
+  const locale = requireLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: 'ExperiencePage' });
   return pageMetadata({
+    locale,
     path: '/experience',
     title: t('title'),
     description: t('metaDescription'),
@@ -42,7 +45,9 @@ function renderBullet(line: string, key: number): ReactNode {
   );
 }
 
-export default function ExperiencePage() {
+export default function ExperiencePage({ params }: LocaleProps) {
+  setRequestLocale(requireLocale(use(params).locale));
+
   const t = useTranslations('ExperiencePage');
 
   const entries: ExperienceTimelineEntry[] = experienceItems.map((item) => ({

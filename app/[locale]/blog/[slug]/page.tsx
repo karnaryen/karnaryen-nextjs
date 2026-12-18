@@ -2,28 +2,30 @@ import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
+import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { MdxContent } from '@/components/blog/mdx/mdx-content';
 import { buttonVariants } from '@/components/ui/button';
 import { createPostJsonLd } from '@/data/post-json-ld';
+import { requireLocale } from '@/i18n/params';
 import { getPost } from '@/lib/blog';
 import { pageMetadata } from '@/lib/metadata';
 import { cn } from '@/lib/utils';
 
 interface PostPageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const locale = await getLocale();
+  const { locale: segment, slug } = await params;
+  const locale = requireLocale(segment);
   const post = await getPost(slug, locale);
 
   // A missing post is a 404; Next resolves that segment's metadata instead.
   if (!post) return {};
 
   return pageMetadata({
+    locale,
     path: `/blog/${slug}`,
     title: post.title,
     description: post.description,
@@ -32,8 +34,10 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 }
 
 export default async function PostPage({ params }: PostPageProps) {
-  const { slug } = await params;
-  const locale = await getLocale();
+  const { locale: segment, slug } = await params;
+  const locale = requireLocale(segment);
+  setRequestLocale(locale);
+
   const post = await getPost(slug, locale);
 
   if (!post) notFound();

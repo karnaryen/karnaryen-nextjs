@@ -7,7 +7,7 @@ import schoolLibrary from '@/public/projects/self-study/school-library.webp';
  * append an entry here, add its caption + description to messages/en.json
  * and messages/nl.json under ProjectsPage.personal.<id>, and drop a square
  * thumbnail in public/projects/self-study/. Internal hrefs need a page under
- * app/projects/.
+ * app/[locale]/projects/.
  */
 export const personalProjects = [
   {

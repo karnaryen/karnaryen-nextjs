@@ -2,10 +2,13 @@ import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 import { Caprasimo } from 'next/font/google';
 import Link from 'next/link';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
 
 import { TicTacToeGame } from '@/components/projects/tic-tac-toe/tic-tac-toe-game';
 import { buttonVariants } from '@/components/ui/button';
+import { type LocaleProps, requireLocale } from '@/i18n/params';
 import { cn } from '@/lib/utils';
 
 /** Display font of the legacy game, used for the board and the game-over card. */
@@ -20,10 +23,12 @@ export const metadata: Metadata = {
   alternates: { canonical: null },
 };
 
-export default function TicTacToePage() {
+export default function TicTacToePage({ params }: LocaleProps) {
+  const locale = requireLocale(use(params).locale);
+  setRequestLocale(locale);
+
   const t = useTranslations('ProjectsPage');
   const tCommon = useTranslations('Common');
-  const locale = useLocale();
 
   return (
     <main className={cn('mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:py-16', caprasimo.variable)}>
