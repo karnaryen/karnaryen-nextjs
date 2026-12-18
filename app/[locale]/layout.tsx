@@ -23,18 +23,6 @@ export function generateStaticParams() {
 }
 
 /**
- * Nothing but those languages is a valid `[locale]`. Without this, any first
- * segment that skips `proxy.ts` — `/nope.png`, `/wp-login.php`, `/.env` — would
- * be rendered on demand and its 404 cached: one function call and one cache
- * entry per junk URL a bot scan tries. With it they all get the prebuilt 404.
- *
- * It reaches every dynamic segment below as well, and a page cannot override
- * it: `blog/[slug]` renders the posts its own `generateStaticParams` returns
- * and no other slug.
- */
-export const dynamicParams = false;
-
-/**
  * Site-wide defaults. `metadataBase` is what lets every other route express
  * its canonical URL and Open Graph URL as a plain path. Pages that set their
  * own title and description do so through `pageMetadata` in `lib/metadata.ts`.

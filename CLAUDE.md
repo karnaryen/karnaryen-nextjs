@@ -62,11 +62,11 @@ Constraints:
   The build fails on a blog folder with a dot; nothing checks page paths.
 - `/en/...` and `/nl/...` must stay 404, so they never duplicate the real
   URLs. The proxy prefixes them a second time (`/en/nl/blog`).
-- `dynamicParams = false` on the locale layout applies to every segment below
-  it, and a page cannot override it. Give a dynamic segment
-  `generateStaticParams`, or it is rendered per request (`ƒ`). A param it
-  does not return falls through to `[...rest]`, which answers 404; in
-  production its RSC request gets a 500 first (see `blog/[slug]`).
+- Give a dynamic segment `generateStaticParams`, or it is rendered per
+  request (`ƒ`). A param it does not return is rendered on demand, so the page
+  must call `notFound()` for it. No `dynamicParams = false` under
+  `app/[locale]/`: on Netlify unknown params then get a bare 404 without the
+  site layout, and their RSC requests a 500.
 - Do not render from `usePathname()`: it is `/en/blog` at prerender and
   `/blog` in the browser. The header uses layout segments instead.
 - Links are plain `next/link` with unprefixed paths (`/blog`). No next-intl

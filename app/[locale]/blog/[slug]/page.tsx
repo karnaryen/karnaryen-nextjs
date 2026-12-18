@@ -21,17 +21,11 @@ interface PostPageProps {
  * Each post, once per language it is published in. The `locale` comes from
  * the layout's `generateStaticParams`, so the check only narrows its type.
  *
- * These are the only slugs this page ever renders. `dynamicParams = false` in
- * the layout covers this segment too, so any other slug — a typo, or a post
- * with no file for this language — never gets here: Next passes it on to
- * `[...rest]`, which gives the 404. The `notFound()` below is kept so the page
- * is still right on its own should that setting change.
- *
- * One rough edge, in production builds only: a client-side navigation to such
- * a slug gets a 500 for its data request rather than a 404. The router then
- * loads the URL as a document and lands on the same 404 page. No link on the
- * site points at an unpublished slug, so it takes the Back button after a
- * language switch, on a post that exists in one language only, to see it.
+ * Any other slug — a typo, or a post with no file for this language — is
+ * rendered on demand and ends in the `notFound()` below. Do not turn that off
+ * with `dynamicParams = false`, here or in the layout: on Netlify such a slug
+ * then gets a bare 404 without the site layout, and a client-side navigation
+ * to it a 500.
  */
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
