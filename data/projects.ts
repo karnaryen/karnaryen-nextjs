@@ -3,6 +3,7 @@ import type { StaticImageData } from 'next/image';
 import type { BrowserId } from '@/data/browsers';
 import type { TechId } from '@/data/tech-stack';
 import designSystem from '@/public/projects/design-system.webp';
+import doremi from '@/public/projects/doremi/doremi.webp';
 import earlyMoves from '@/public/projects/early-moves.webp';
 import mmcFlyer from '@/public/projects/mmc-flyer.webp';
 import remikidsMobile from '@/public/projects/remikids/after-mobile-home.webp';
@@ -34,6 +35,8 @@ export type ProjectInfo = ProjectLink & {
   image: StaticImageData;
   /** Extra device images stacked on top of the main image. */
   overlays?: readonly ProjectOverlay[];
+  /** Where the `<link>…</link>` phrase in the translated summary points to. */
+  summaryLink?: `https://${string}`;
   /** Shows the translated ProjectsPage.demoNote line above the image. */
   demoNote?: boolean;
   confidential: boolean;
@@ -112,6 +115,28 @@ export const featuredPersonalProjects = [
     link: 'open',
     confidential: false,
     tech: ['claudeCode', 'claudeDesign', 'hostnet', 'css'],
+  },
+  {
+    id: 'doremi',
+    // The homepage hero already shows the app on a phone, so no overlay.
+    image: doremi,
+    href: 'https://doremi-op-reis.nl',
+    link: 'open',
+    summaryLink: 'https://www.doremipiano.nl/',
+    confidential: false,
+    tech: [
+      'react',
+      'typescript',
+      'mui',
+      'nx',
+      'symfony',
+      'postgresql',
+      'neon',
+      'cloudflareR2',
+      'render',
+      'mailjet',
+      'claudeCode',
+    ],
   },
 ] as const satisfies readonly ProjectInfo[];
 

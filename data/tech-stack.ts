@@ -32,6 +32,13 @@ export const tech = {
   docker: { name: 'Docker', icon: '/tech/docker.svg' },
   git: { name: 'Git', icon: '/tech/git.svg' },
   hostnet: { name: 'Hostnet', icon: '/tech/hostnet.png', projectOnly: true },
+  nx: { name: 'Nx', icon: '/tech/nx.svg', invertOnDark: true, projectOnly: true },
+  symfony: { name: 'Symfony', icon: '/tech/symfony.svg', invertOnDark: true, projectOnly: true },
+  postgresql: { name: 'PostgreSQL', icon: '/tech/postgresql.svg', projectOnly: true },
+  cloudflareR2: { name: 'Cloudflare R2', icon: '/tech/cloudflare.svg', projectOnly: true },
+  neon: { name: 'Neon', icon: '/tech/neon.svg', projectOnly: true },
+  render: { name: 'Render', icon: '/tech/render.svg', invertOnDark: true, projectOnly: true },
+  mailjet: { name: 'Mailjet', icon: '/tech/mailjet.svg', projectOnly: true },
 } as const satisfies Record<string, TechInfo>;
 
 export type TechId = keyof typeof tech;

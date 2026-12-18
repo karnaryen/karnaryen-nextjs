@@ -85,7 +85,21 @@ export function ProjectSection({ project, imageLeft, eager = false }: ProjectSec
         )}
 
         <p className="leading-relaxed text-muted-foreground">
-          {t(`projects.${id}.summary`)}{' '}
+          {t.rich(`projects.${id}.summary`, {
+            link: (chunks) =>
+              project.summaryLink ? (
+                <a
+                  href={project.summaryLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  {chunks}
+                </a>
+              ) : (
+                chunks
+              ),
+          })}{' '}
           {project.link === 'readMore' && (
             <a
               href={project.href}
