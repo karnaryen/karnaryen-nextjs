@@ -27,6 +27,10 @@ export function generateStaticParams() {
  * segment that skips `proxy.ts` — `/nope.png`, `/wp-login.php`, `/.env` — would
  * be rendered on demand and its 404 cached: one function call and one cache
  * entry per junk URL a bot scan tries. With it they all get the prebuilt 404.
+ *
+ * It reaches every dynamic segment below as well, and a page cannot override
+ * it: `blog/[slug]` renders the posts its own `generateStaticParams` returns
+ * and no other slug.
  */
 export const dynamicParams = false;
 

@@ -7,13 +7,38 @@ import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/serve
 import { MdxContent } from '@/components/blog/mdx/mdx-content';
 import { buttonVariants } from '@/components/ui/button';
 import { createPostJsonLd } from '@/data/post-json-ld';
+import { isLocale } from '@/i18n/config';
 import { requireLocale } from '@/i18n/params';
-import { getPost } from '@/lib/blog';
+import { getPost, getPosts } from '@/lib/blog';
 import { pageMetadata } from '@/lib/metadata';
 import { cn } from '@/lib/utils';
 
 interface PostPageProps {
   params: Promise<{ locale: string; slug: string }>;
+}
+
+/**
+ * Each post, once per language it is published in. The `locale` comes from
+ * the layout's `generateStaticParams`, so the check only narrows its type.
+ *
+ * These are the only slugs this page ever renders. `dynamicParams = false` in
+ * the layout covers this segment too, so any other slug — a typo, or a post
+ * with no file for this language — never gets here: Next passes it on to
+ * `[...rest]`, which gives the 404. The `notFound()` below is kept so the page
+ * is still right on its own should that setting change.
+ *
+ * One rough edge, in production builds only: a client-side navigation to such
+ * a slug gets a 500 for its data request rather than a 404. The router then
+ * loads the URL as a document and lands on the same 404 page. No link on the
+ * site points at an unpublished slug, so it takes the Back button after a
+ * language switch, on a post that exists in one language only, to see it.
+ */
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  if (!isLocale(params.locale)) return [];
+
+  const posts = await getPosts(params.locale);
+
+  return posts.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
