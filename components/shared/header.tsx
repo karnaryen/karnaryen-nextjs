@@ -36,8 +36,11 @@ export function Header() {
   // it would still wait for the page. Asking for the routes up front has them
   // ready by then. On wide screens the nav is visible and Next has already
   // done this; the second request for the same route is not sent.
+  //
+  // In reverse, as the router fetches what was asked for last first: this way
+  // the routes are ready in menu order, Projects and Blog ahead of Contacts.
   useEffect(() => {
-    for (const item of navItems) router.prefetch(item.href);
+    for (const item of [...navItems].reverse()) router.prefetch(item.href);
   }, [router]);
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
