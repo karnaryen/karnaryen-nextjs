@@ -3,6 +3,7 @@ import type { StaticImageData } from 'next/image';
 import type { BrowserId } from '@/data/browsers';
 import type { TechId } from '@/data/tech-stack';
 import designSystem from '@/public/projects/design-system.webp';
+import doremi from '@/public/projects/doremi/doremi.webp';
 import earlyMoves from '@/public/projects/early-moves.webp';
 import mmcFlyer from '@/public/projects/mmc-flyer.webp';
 import remikidsMobile from '@/public/projects/remikids/after-mobile-home.webp';
@@ -29,14 +30,20 @@ export type ProjectLink =
   | { link: 'caseStudy'; href: `/projects/${string}` }
   | { link: 'readMore' | 'open'; href: `https://${string}` };
 
+export type ProjectReleaseDate = `${number}-${number}` | `${number}`;
+
 export type ProjectInfo = ProjectLink & {
   id: string;
   image: StaticImageData;
   /** Extra device images stacked on top of the main image. */
   overlays?: readonly ProjectOverlay[];
+  /** Where the `<link>…</link>` phrase in the translated summary points to. */
+  summaryLink?: `https://${string}`;
   /** Shows the translated ProjectsPage.demoNote line above the image. */
   demoNote?: boolean;
   confidential: boolean;
+  /** Release date as `YYYY-MM`, or just `YYYY` when the month is not known. */
+  released?: ProjectReleaseDate;
   /** Omit when the work was not built with a stack from data/tech-stack.ts. */
   tech?: readonly TechId[];
   /** Omit for work that is not tied to specific browser targets. */
@@ -56,6 +63,7 @@ export const projects = [
     href: '/projects/design-system',
     link: 'caseStudy',
     confidential: true,
+    released: '2026-06',
     tech: ['react', 'nextjs', 'figma', 'storybook', 'claudeCode'],
   },
   {
@@ -64,6 +72,7 @@ export const projects = [
     href: 'https://zorginnovatie.nl/innovaties/neolook-early-moves',
     link: 'readMore',
     confidential: true,
+    released: '2023',
     tech: ['angular', 'tailwind'],
     browsers: ['chrome', 'edge', 'safari', 'firefox'],
   },
@@ -73,6 +82,7 @@ export const projects = [
     href: 'https://mmc.neolook.care/',
     link: 'open',
     confidential: false,
+    released: '2023-04',
     tech: ['angular', 'tailwind'],
     browsers: ['chrome', 'edge', 'safari', 'firefox'],
   },
@@ -87,6 +97,7 @@ export const projects = [
     href: 'https://www.neolooksolutions.com/products',
     link: 'readMore',
     confidential: true,
+    released: '2024',
     tech: ['angular', 'tailwind'],
     browsers: ['chrome', 'edge', 'safari'],
   },
@@ -111,7 +122,31 @@ export const featuredPersonalProjects = [
     href: 'https://remikids.nl',
     link: 'open',
     confidential: false,
+    released: '2026-09',
     tech: ['claudeCode', 'claudeDesign', 'hostnet', 'css'],
+  },
+  {
+    id: 'doremi',
+    // The homepage hero already shows the app on a phone, so no overlay.
+    image: doremi,
+    href: 'https://doremi-op-reis.nl',
+    link: 'open',
+    summaryLink: 'https://www.doremipiano.nl/',
+    confidential: false,
+    released: '2026-12',
+    tech: [
+      'react',
+      'typescript',
+      'mui',
+      'nx',
+      'symfony',
+      'postgresql',
+      'neon',
+      'cloudflareR2',
+      'render',
+      'mailjet',
+      'claudeCode',
+    ],
   },
 ] as const satisfies readonly ProjectInfo[];
 

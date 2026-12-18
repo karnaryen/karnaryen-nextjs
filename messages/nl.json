@@ -56,6 +56,7 @@
     "openSite": "Open {site}",
     "techStackLabel": "Tech stack:",
     "browsersLabel": "Ontwikkeld voor browsers:",
+    "releasedLabel": "Uitgebracht:",
     "demoNote": "Demomodus: videostreams worden vervangen door stockvideo’s.",
     "projects": {
       "designSystem": {
@@ -87,6 +88,12 @@
         "imageAlt": "Homepage van de vernieuwde website van RemiKids StudieHuis op desktop en op een telefoon: een kop, een introductie en een foto van de remedial teacher aan haar bureau",
         "summary": "RemiKids StudieHuis is een praktijk voor remedial teaching in Haaksbergen, Nederland. De oude website was verouderd: een oud adres, oud aanbod, een verouderd menu zonder duidelijke structuur, lege pagina's en een inconsistente opmaak.",
         "contribution": "Na meerdere gesprekken met de eigenaar, Monique Michorius, over wat er niet werkte en wat zij wilde, heb ik de website in één maand in mijn vrije tijd opnieuw ontworpen en gebouwd. Ik liet haar een paar ontwerpprototypes zien om uit te kiezen en hield haar onderweg op de hoogte van de voortgang. Het resultaat: een heldere structuur, nieuwe navigatie, actuele teksten, privacyverklaring en algemene voorwaarden, nieuwe foto's, animatie en een consistente opmaak die werkt op mobiel."
+      },
+      "doremi": {
+        "title": "Webapp voor een muziekdocent op reis",
+        "imageAlt": "Homepage van Doremi op reis: een kop, een korte introductie en inlogknoppen, naast een ansichtkaart uit Lissabon, een koffer met een viool en een telefoon met het scherm waarop de docent een piano-opname beoordeelt. Daaronder de sectie \"How it works\" met drie kaarten: de docent geeft een stuk, het kind oefent en de ouder neemt op, de docent geeft feedback",
+        "summary": "Met 'Doremi op reis' gaan de muzieklessen door terwijl de docent op reis is. De docent geeft elk kind stukken met bladmuziek, een voorbeeld en instructies, een ouder stuurt een video- of audio-opname van het spelende kind, en de docent geeft feedback wanneer er tijd is. Het idee kwam van de pianodocente van mijn dochter (<link>Doremi Piano</link>). Zij plande een lange vakantie, en de ouders van een aantal leerlingen vroegen haar om tijdens haar vakantie piano-opdrachten te blijven sturen. Geen deadlines en geen videogesprekken: alles gaat op een ontspannen manier, zonder druk.",
+        "contribution": "Ik heb het hele product in ongeveer vier weken in mijn vrije tijd ontworpen en gebouwd: een mobile-first React-app, de landingspagina en een Symfony-API met PostgreSQL en bestandsopslag in Cloudflare R2. Ouders krijgen een uitnodiging per e-mail, nemen audio of video op in de browser en zien de feedback van de docent. De docent beheert een bibliotheek met materialen en de leerlingen, beoordeelt hun opnames en stuurt ansichtkaarten vanaf de reis. De app werkt in het Engels en Nederlands, in lichte en donkere modus, en alle persoonsgegevens blijven in de EU. De Symfony-backend draait op Render, de frontend-app op Netlify en de database op Neon. Afbeeldingen, video en audio staan in Cloudflare R2 op Europese servers."
       }
     },
     "personal": {
